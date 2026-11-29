@@ -1,0 +1,6 @@
+{
+  "tasks": {
+    "blog": "deno run --allow-read=. --allow-write=blog --allow-net=jsr.io,registry.npmjs.org scripts/build-blog.ts",
+    "dev": "deno run --allow-net --allow-read=. jsr:@std/http@1.0.20/file-server --host 127.0.0.1 --port 8123 ."
+  }
+}

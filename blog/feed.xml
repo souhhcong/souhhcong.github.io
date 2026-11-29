@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+  <channel>
+    <title>souhhcong · blog</title>
+    <link>https://souhhcong.github.io/blog/</link>
+    <description>Writing by souhhcong.</description>
+    <item>
+      <title>Hello, world</title>
+      <link>https://souhhcong.github.io/blog/hello-world/</link>
+      <guid>https://souhhcong.github.io/blog/hello-world/</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+      <description>&lt;p&gt;This is the first post. Replace it with your own writing.&lt;/p&gt;
+&lt;h2&gt;Writing a new post&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Add a file to &lt;code&gt;blog/posts/&lt;/code&gt; named &lt;code&gt;YYYY-MM-DD-your-slug.md&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Start it with a &lt;code&gt;title&lt;/code&gt; and an optional &lt;code&gt;description&lt;/code&gt; in front matter.&lt;/li&gt;
+&lt;li&gt;Run &lt;code&gt;deno task blog&lt;/code&gt;, then commit and push.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Posts are plain Markdown, so &lt;strong&gt;bold&lt;/strong&gt;, &lt;em&gt;italics&lt;/em&gt;, &lt;a href=&quot;https://souhhcong.github.io/&quot;&gt;links&lt;/a&gt;, lists, tables, quotes and code all work:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-js&quot;&gt;console.log(&amp;quot;hello&amp;quot;);
+&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Add &lt;code&gt;draft: true&lt;/code&gt; to a post&amp;#39;s front matter to keep it off the site.&lt;/p&gt;
+&lt;/blockquote&gt;
+</description>
+    </item>
+  </channel>
+</rss>
