@@ -97,7 +97,7 @@ function page(opts: {
   <body>
     <header class="site">
       <a class="home" href="${up}../">souhhcong</a>
-      <nav><a href="${up}">blog</a><a href="${up}feed.xml">rss</a></nav>
+      <nav><a href="${up}">blog</a><a href="${up}../contact/">contact</a><a href="${up}feed.xml">rss</a></nav>
     </header>
     <main>
 ${opts.body}

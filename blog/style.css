@@ -125,3 +125,55 @@ article > header h1 { margin-bottom: 0.5rem; }
 .back { margin-top: 3rem; font: 15px/1.4 ui-sans-serif, system-ui, -apple-system, sans-serif; }
 .back a { color: var(--muted); text-decoration: none; }
 .back a:hover { color: var(--accent); }
+
+/* Contact */
+.lede { margin: 0 0 2.5rem; color: var(--muted); }
+.links { list-style: none; margin: 0 0 3rem; padding: 0; }
+.links li { display: flex; gap: 1rem; padding: 0.75rem 0; border-top: 1px solid var(--rule); }
+.links li:last-child { border-bottom: 1px solid var(--rule); }
+.links .k {
+  width: 6rem;
+  flex: none;
+  color: var(--muted);
+  font: 14px/1.9 ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+.links a { color: var(--fg); text-underline-offset: 0.15em; }
+.links a:hover { color: var(--accent); }
+
+h2.form-title { font-size: 1.4rem; margin: 0 0 1.25rem; }
+.form { display: grid; gap: 1.25rem; }
+.form label {
+  display: grid;
+  gap: 0.35rem;
+  font: 14px/1.4 ui-sans-serif, system-ui, -apple-system, sans-serif;
+  color: var(--muted);
+}
+.form input, .form textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.form textarea { min-height: 9rem; resize: vertical; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+.form input:focus, .form textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+.form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form button {
+  justify-self: start;
+  padding: 0.6rem 1.25rem;
+  font: 600 15px/1.4 ui-sans-serif, system-ui, -apple-system, sans-serif;
+  color: var(--bg);
+  background: var(--fg);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.form button:hover { background: var(--accent); }
+.form button:disabled { opacity: 0.5; cursor: default; }
+.form-status { margin: 0; min-height: 1.5em; font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, sans-serif; }
+.form-status.ok { color: var(--fg); }
+.form-status.err { color: var(--accent); }
