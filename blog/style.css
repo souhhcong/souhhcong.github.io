@@ -177,3 +177,8 @@ h2.form-title { font-size: 1.4rem; margin: 0 0 1.25rem; }
 .form-status { margin: 0; min-height: 1.5em; font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, sans-serif; }
 .form-status.ok { color: var(--fg); }
 .form-status.err { color: var(--accent); }
+
+/* Homepage */
+.intro h1 { margin-bottom: 1.25rem; }
+.intro p { margin: 0 0 1rem; }
+.intro a { color: var(--accent); text-underline-offset: 0.15em; }
