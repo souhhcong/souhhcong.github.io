@@ -181,4 +181,7 @@ h2.form-title { font-size: 1.4rem; margin: 0 0 1.25rem; }
 /* Homepage */
 .intro h1 { margin-bottom: 1.25rem; }
 .intro p { margin: 0 0 1rem; }
-.intro a { color: var(--accent); text-underline-offset: 0.15em; }
+.intro h2 { font-size: 1.4rem; line-height: 1.3; margin: 3rem 0 0.75rem; }
+.intro .posts { margin-top: 1.5rem; }
+.intro .credit { font-size: 0.85rem; }
+.intro p a { color: var(--accent); text-underline-offset: 0.15em; }
