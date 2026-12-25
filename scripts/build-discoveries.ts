@@ -1,4 +1,4 @@
-// Updates the list of discoveries on the homepage from the SkyDex profile.
+// Updates the table of discoveries on the homepage from the SkyDex profile.
 //
 //   https://skydex.org/u/souhhcong  ->  index.html, between the
 //                                       "discoveries" marker comments
@@ -74,18 +74,16 @@ async function finding(id: string): Promise<Finding> {
   return { ...f, id };
 }
 
-function item(f: Finding): string {
-  // Shared findings say who did what.
+function row(f: Finding): string {
+  // Shared findings say who did what. On phones the date wraps before the year.
   const credit = f.discoverer === NAME
     ? ""
-    : `\n            <span class="d credit">${esc(f.discoverer)}</span>`;
-  return `        <li>
-          <a href="${SKYDEX}/${f.id}">
-            <time datetime="${f.discovered_date}">${prettyDay(f.discovered_date)}</time>
-            <span class="t">${esc(f.title)}</span>
-            <span class="d">${esc(f.short_description)}</span>${credit}
-          </a>
-        </li>`;
+    : `<span class="credit">${esc(f.discoverer)}</span>`;
+  return `          <tr>
+            <td><time datetime="${f.discovered_date}">${prettyDay(f.discovered_date).replace(" ", "&nbsp;")}</time></td>
+            <th scope="row"><a href="${SKYDEX}/${f.id}">${esc(f.title)}</a></th>
+            <td>${esc(f.short_description)}${credit}</td>
+          </tr>`;
 }
 
 const page = await Deno.readTextFile(INDEX);
@@ -96,10 +94,15 @@ if (start < 0 || end < start) {
 }
 
 const findings = await Promise.all((await findingIds()).map(finding));
-const list = `${START}
-      <ol class="posts">
-${findings.map(item).join("\n")}
-      </ol>
+const table = `${START}
+      <table class="discoveries" aria-labelledby="discoveries">
+        <thead>
+          <tr><th scope="col">Date</th><th scope="col">Object</th><th scope="col">Finding</th></tr>
+        </thead>
+        <tbody>
+${findings.map(row).join("\n")}
+        </tbody>
+      </table>
       `;
-await Deno.writeTextFile(INDEX, page.slice(0, start) + list + page.slice(end));
+await Deno.writeTextFile(INDEX, page.slice(0, start) + table + page.slice(end));
 console.log(`Listed ${findings.length} finding(s).`);
