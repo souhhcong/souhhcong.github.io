@@ -3,8 +3,8 @@
 //   https://skydex.org/u/souhhcong  ->  index.html, between the
 //                                       "discoveries" marker comments
 //
-// SkyDex has no list-by-author endpoint, so the finding ids and their order
-// come from the profile page and the details from each finding's JSON.
+// SkyDex has no list-by-author endpoint, so the finding ids come
+// from the profile page and the details from each finding's JSON.
 // If anything looks wrong, the script stops and leaves index.html untouched.
 //
 // Run with: deno task discoveries
@@ -22,6 +22,8 @@ type Finding = {
   short_description: string;
   discoverer: string;
   discovered_date: string;
+  posted_at?: string;
+  identifiers?: string[];
 };
 
 const esc = (s: string) =>
@@ -74,6 +76,18 @@ async function finding(id: string): Promise<Finding> {
   return { ...f, id };
 }
 
+// Titles can carry a long description after the object's name, which is also
+// the first identifier: "SHCG001 (4:1 resonant ...)" becomes "SHCG001".
+// A count of further objects stays: "SHCG005 + 2".
+function objectName(f: Finding): string {
+  const name = f.identifiers?.[0];
+  if (!name || !f.title.startsWith(name)) return f.title;
+  return name + (f.title.slice(name.length).match(/^ \+ \d+/)?.[0] ?? "");
+}
+
+// Newest first; the profile's own order is not by date.
+const sortKey = (f: Finding) => f.discovered_date + (f.posted_at ?? "");
+
 function row(f: Finding): string {
   // Shared findings say who did what. On phones the date wraps before the year.
   const credit = f.discoverer === NAME
@@ -81,7 +95,7 @@ function row(f: Finding): string {
     : `<span class="credit">${esc(f.discoverer)}</span>`;
   return `          <tr>
             <td><time datetime="${f.discovered_date}">${prettyDay(f.discovered_date).replace(" ", "&nbsp;")}</time></td>
-            <th scope="row"><a href="${SKYDEX}/${f.id}">${esc(f.title)}</a></th>
+            <th scope="row"><a href="${SKYDEX}/${f.id}">${esc(objectName(f))}</a></th>
             <td>${esc(f.short_description)}${credit}</td>
           </tr>`;
 }
@@ -94,6 +108,7 @@ if (start < 0 || end < start) {
 }
 
 const findings = await Promise.all((await findingIds()).map(finding));
+findings.sort((a, b) => sortKey(b).localeCompare(sortKey(a)));
 const table = `${START}
       <table class="discoveries" aria-labelledby="discoveries">
         <thead>
